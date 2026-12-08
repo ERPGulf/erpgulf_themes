@@ -118,6 +118,14 @@ html[data-theme="claudionnight"] body {
     top: 50%;
     transform: translateY(-50%);
   }
+
+  // The filter row stretches every box to its tallest neighbour (a wrapped checkbox label),
+  // which would push the centred label below the dropdown. Keep each box its own height.
+  // List views wrap the filters in .standard-filter-section; report pages put them straight in .page-form.
+  #{$root} .standard-filter-section > .form-group,
+  #{$root} .page-form > .form-group {
+    align-self: flex-start;
+  }
 }
 
 // Status dots: Frappe's "orange" is a red-orange that is hard to tell from "red" when the two
