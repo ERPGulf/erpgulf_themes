@@ -113,9 +113,18 @@ html[data-theme="claudionnight"] body {
 // Dropdowns with nothing chosen show their label as an overlay pinned 3px from the top, which
 // only suits Frappe's default box height. Centre it on the box instead.
 @each $root in $theme-themes {
-  #{$root} .frappe-control[data-fieldtype="Select"] .placeholder {
+  #{$root} .frappe-control[data-fieldtype="Select"] .placeholder,
+  #{$root} .frappe-control[data-fieldtype="Select"] .placeholder.xs {
     top: 50%;
     transform: translateY(-50%);
+  }
+
+  // The filter row stretches every box to its tallest neighbour (a wrapped checkbox label),
+  // which would push the centred label below the dropdown. Keep each box its own height.
+  // List views wrap the filters in .standard-filter-section; report pages put them straight in .page-form.
+  #{$root} .standard-filter-section > .form-group,
+  #{$root} .page-form > .form-group {
+    align-self: flex-start;
   }
 }
 
