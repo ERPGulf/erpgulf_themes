@@ -7,7 +7,7 @@ MODULE = "ERPGulf Themes"
 
 # User.desk_theme options. Frappe lowercases the value into <html data-theme-mode="...">,
 # which is what the stylesheets and theme_switcher.js are keyed on.
-THEMES = ("ERPGulf", "ClaudionDay", "ClaudionNight")
+THEMES = ("ERPGulf", "ClaudionDay", "ClaudionNight", "Blue")
 # Frappe's own themes stay available next to ours.
 FRAPPE_THEMES = ("Light", "Dark", "Automatic")
 ALL_THEMES = THEMES + FRAPPE_THEMES

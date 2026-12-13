@@ -1,0 +1,682 @@
+// Blue — light theme for Frappe v16.50+: royal-navy sidebar, a concrete-textured page,
+// white cards, navy text and an orange accent, with the page you are on marked in amber.
+// Built from the ERPGulf theme (same structure and tokens), recoloured, then the concrete
+// page, white page titles and the navy form-tab band are added at the end.
+
+$cc-navy: #022c61; // shell, sidebar, form tab band
+$cc-navy-top: #013478; // top of the sidebar gradient
+$cc-navy-soft: #0b3d7a; // raised surfaces on the shell
+$cc-red: #f2650a; // accent: primary buttons (kept as $cc-red so the shared rules read the same)
+$cc-red-dark: #d65605; // accent, hover
+$cc-red-soft: #fdeee3; // accent tint
+$cc-amber: #f5a524; // the page you are on, in the sidebar
+$cc-active-bg: #1f3558; // the row of the page you are on
+$cc-page: #a3a3a3; // concrete, under the texture
+$cc-field: #f1f3f7; // read-only fields and hover rows inside white cards
+$cc-outside: #eceef2; // page colour for anything outside the main section (dialogs, full-page apps)
+$cc-card: #ffffff;
+$cc-border: #e3e6ee;
+$cc-ink: #13296a; // headings and links: royal navy
+$cc-text: #273350; // body text
+$cc-muted: #667089;
+$cc-shell-text: #c9d4ea; // idle text and icons on the shell
+$cc-shell-hover: #0e4492; // hovered or focused item on the shell
+$cc-concrete: url("/assets/erpgulf_themes/images/concrete.jpg");
+
+[data-theme="blue"] {
+  // Cool grey ramp. Frappe's surface, text and border tokens all read from it.
+  --gray-50: #f7f8fa;
+  --gray-100: #f1f2f5;
+  --gray-200: #e8eaee;
+  --gray-300: #dcdfe5;
+  --gray-400: #b8bdc9;
+  --gray-500: #8b92a3;
+  --gray-600: #6b7385;
+  --gray-700: #4a5163;
+  --gray-800: #343a4a;
+  --gray-900: #1b2030;
+  --gray-950: #12151f;
+
+  // Page and surfaces. Frappe paints its page containers with --bg-color, so the grey page
+  // has to come from the token; the few places that use it inside a white card are reset below.
+  --bg-color: #{$cc-outside};
+  --fg-color: #{$cc-card};
+  --card-bg: #{$cc-card};
+  --modal-bg: #{$cc-card};
+  --popover-bg: #{$cc-card};
+  --subtle-accent: #{$cc-field};
+  --awesomebar-focus-bg: #{$cc-card};
+
+  // Text and borders
+  --text-color: #{$cc-text};
+  --heading-color: #{$cc-ink};
+  --text-muted: #{$cc-muted};
+  --border-color: #{$cc-border};
+  --table-border-color: #{$cc-border};
+
+  // Accent
+  --primary: #{$cc-red};
+  --primary-color: #{$cc-red};
+  --brand-color: #{$cc-red};
+  --btn-primary: #{$cc-red};
+  --border-primary: #{$cc-red};
+  --progress-bar-bg: #{$cc-navy}; // not red: a full red bar reads as a problem, not as "done"
+  --checkbox-color: #{$cc-red};
+  --checkbox-gradient: linear-gradient(180deg, #{$cc-red} 0%, #{$cc-red} 100%);
+  --date-active-bg: #{$cc-red};
+  --date-active-text: #ffffff;
+  --focus-default: 0px 0px 0px 2px rgba(242, 101, 10, 0.25);
+  --focus-outline-default: 2px solid rgba(242, 101, 10, 0.5);
+
+  // Softer corners
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --border-radius: 10px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 14px;
+  --border-radius-xl: 18px;
+
+  --card-shadow: 0 1px 2px rgba(2, 44, 97, 0.04);
+}
+
+// ---------- Shell: navy frame, page as a rounded panel ----------
+
+html[data-theme="blue"],
+html[data-theme="blue"] body {
+  background-color: $cc-navy;
+}
+
+html[data-theme="blue"] .main-section {
+  background-color: $cc-page;
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+
+// Workspaces: no white column behind the widgets, so cards sit directly on the grey page.
+html[data-theme="blue"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) {
+  background-color: transparent;
+}
+
+html[data-theme="blue"] .page-head {
+  background-color: $cc-card;
+  border-bottom: 1px solid $cc-border;
+}
+
+// ---------- Sidebar and dock: light-on-navy ----------
+// Re-declares the tokens the sidebar reads, so its text, icons, hover states and
+// borders all turn light-on-dark without touching the rest of the page.
+
+html[data-theme="blue"] .body-sidebar-container,
+html[data-theme="blue"] .dock {
+  --ink-gray-9: #ffffff;
+  --ink-gray-8: #f1f2f5;
+  --ink-gray-7: #dcdfe5;
+  --ink-gray-6: #{$cc-shell-text};
+  --ink-gray-5: #{$cc-shell-text};
+  --ink-gray-4: #8b92a3;
+  --ink-gray-3: #6b7385;
+  --ink-base: #ffffff;
+  --text-color: #f1f2f5;
+  --heading-color: #ffffff;
+  --text-muted: #{$cc-shell-text};
+  --text-light: #{$cc-shell-text};
+
+  --surface-base: #{$cc-navy};
+  --surface-sidebar: #{$cc-navy};
+  --desk-sidebar-bg: #{$cc-navy};
+  --dock-bg: #{$cc-navy};
+  --surface-gray-1: rgba(255, 255, 255, 0.04);
+  --surface-gray-2: rgba(255, 255, 255, 0.08);
+  --surface-gray-3: rgba(255, 255, 255, 0.12);
+  --surface-gray-4: rgba(255, 255, 255, 0.16);
+  --surface-elevation-2: #{$cc-navy-soft};
+  --surface-elevation-3: #{$cc-navy-soft};
+  --sidebar-select-color: rgba(255, 255, 255, 0.08);
+  --control-bg: rgba(255, 255, 255, 0.08);
+  --fg-color: #{$cc-navy-soft};
+
+  --outline-gray-1: rgba(255, 255, 255, 0.08);
+  --outline-gray-2: rgba(255, 255, 255, 0.12);
+  --outline-gray-3: rgba(255, 255, 255, 0.18);
+  --outline-gray-4: rgba(255, 255, 255, 0.24);
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  --dock-ink: #{$cc-shell-text};
+  --dock-ink-hover: #ffffff;
+  --dock-ink-active: #ffffff;
+}
+
+html[data-theme="blue"] .body-sidebar-container .body-sidebar {
+  background: linear-gradient(180deg, $cc-navy-top 0%, $cc-navy 100%);
+  border-inline-end-color: transparent;
+}
+
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item .item-anchor {
+  color: $cc-shell-text;
+}
+
+html[data-theme="blue"]
+  .body-sidebar-container
+  .standard-sidebar-item:not(.active-sidebar):has(.item-anchor:not(.section-break)):hover {
+  background-color: $cc-shell-hover !important;
+}
+
+html[data-theme="blue"]
+  .body-sidebar-container
+  .standard-sidebar-item:not(.active-sidebar):has(.item-anchor:not(.section-break)):hover
+  .item-anchor {
+  color: #ffffff !important;
+}
+
+// Hover and keyboard focus: spell the text and icon colour out for the label and the icon as
+// well as the link, so nothing can leave dark text on the navy sidebar.
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):hover .sidebar-item-label,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):hover .sidebar-item-icon,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):focus-within .item-anchor,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):focus-within .sidebar-item-label,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):focus-within .sidebar-item-icon {
+  color: #ffffff !important;
+}
+
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item:not(.active-sidebar):focus-within {
+  background-color: $cc-shell-hover !important;
+}
+
+// The page you are on: a darker row, an amber bar at the start, amber label and icon.
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item.active-sidebar {
+  background: $cc-active-bg;
+  box-shadow: inset 3px 0 0 $cc-amber;
+}
+
+html[data-theme="blue"][dir="rtl"] .body-sidebar-container .standard-sidebar-item.active-sidebar {
+  box-shadow: inset -3px 0 0 $cc-amber;
+}
+
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item.active-sidebar .item-anchor,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item.active-sidebar .sidebar-item-label,
+html[data-theme="blue"] .body-sidebar-container .standard-sidebar-item.active-sidebar .sidebar-item-icon {
+  color: $cc-amber;
+}
+
+// The dock (module rail): idle tiles are muted, the current module is a red tile.
+html[data-theme="blue"] .dock {
+  background: $cc-navy;
+}
+
+html[data-theme="blue"] .dock .dock-item:hover {
+  background-color: $cc-shell-hover;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .dock .dock-item.active {
+  background: $cc-active-bg;
+  color: $cc-amber;
+  box-shadow: inset 0 0 0 1px rgba(245, 165, 36, 0.55);
+}
+
+// ---------- Typography ----------
+
+// Page titles and large headings: bold, in royal navy (white where they sit on the concrete; see below).
+html[data-theme="blue"] .page-head .navbar-breadcrumbs li:last-child,
+html[data-theme="blue"] .page-head .navbar-breadcrumbs li:last-child *,
+html[data-theme="blue"] .page-container h1,
+html[data-theme="blue"] .page-container h2 {
+  font-weight: 700;
+  color: $cc-ink;
+  letter-spacing: -0.01em;
+}
+
+// ---------- Buttons ----------
+
+html[data-theme="blue"] .btn-primary,
+html[data-theme="blue"] .btn-primary:focus {
+  background-color: $cc-red;
+  border-color: $cc-red;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .btn-primary:hover {
+  background-color: $cc-red-dark;
+  border-color: $cc-red-dark;
+  color: #ffffff;
+}
+
+// Frappe sets the pressed state with !important, so this has to as well.
+html[data-theme="blue"] .btn.btn-primary:active {
+  background-color: $cc-red-dark !important;
+  border-color: $cc-red-dark;
+  color: #ffffff !important;
+}
+
+// Solid buttons from Frappe's new component library. Buttons that carry their own
+// colour (data-theme="red", "green"…) are left alone.
+html[data-theme="blue"] .es-button[data-variant="solid"]:not([data-theme]) {
+  --bt-solid-bg: #{$cc-red};
+  --bt-solid-bg-hover: #{$cc-red-dark};
+  --bt-solid-bg-active: #{$cc-red-dark};
+  --bt-solid-fg: #ffffff;
+}
+
+html[data-theme="blue"] .btn-primary .icon,
+html[data-theme="blue"] .btn-primary .es-icon {
+  stroke: #ffffff;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .btn-default {
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  color: $cc-ink;
+}
+
+html[data-theme="blue"] .btn-default:hover {
+  background-color: $cc-field;
+}
+
+// ---------- Cards, widgets, forms ----------
+
+html[data-theme="blue"] .frappe-card,
+html[data-theme="blue"] .widget,
+html[data-theme="blue"] .form-page,
+html[data-theme="blue"] .frappe-list {
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+// Shortcut cards are short, so the 16px card radius makes them look like pills.
+// Use the button and input radius instead.
+html[data-theme="blue"] .widget.shortcut-widget-box {
+  border-radius: 10px;
+}
+
+// Forms: a white sheet on the grey page with no outline. The border drew a line under the
+// last field, right above Comments. Leave room below the last field instead.
+html[data-theme="blue"] .form-page {
+  border: 0;
+  padding-bottom: 16px;
+}
+
+// Reports are not drawn as a rounded card: the table is wider than the page and scrolls
+// sideways, so a rounded border cuts through its last column. A plain white sheet instead.
+html[data-theme="blue"] .report-wrapper {
+  background-color: $cc-card;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="blue"] .widget .widget-title,
+html[data-theme="blue"] .section-head,
+html[data-theme="blue"] .form-section .section-head {
+  color: $cc-ink;
+  font-weight: 600;
+}
+
+html[data-theme="blue"] .form-control {
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 10px;
+}
+
+html[data-theme="blue"] .form-control:focus {
+  border-color: $cc-red;
+  box-shadow: 0 0 0 3px rgba(242, 101, 10, 0.15);
+}
+
+html[data-theme="blue"] .form-control[disabled],
+html[data-theme="blue"] .form-control[readonly],
+html[data-theme="blue"] .like-disabled-input {
+  background-color: $cc-field;
+}
+
+// ---------- Lists and tables ----------
+
+// The right-hand part of each list row is painted with --bg-color: keep it white like its card.
+html[data-theme="blue"] .frappe-list .list-row .level-right,
+html[data-theme="blue"] .frappe-list .list-row-head .level-right {
+  background-color: $cc-card;
+}
+
+html[data-theme="blue"] .frappe-list .list-row:hover:not(.list-row-head) .level-right {
+  background-color: $cc-field;
+}
+
+html[data-theme="blue"] .list-row-head,
+html[data-theme="blue"] .grid-heading-row {
+  background-color: $cc-card;
+  color: $cc-muted;
+  font-weight: 500;
+}
+
+html[data-theme="blue"] .list-row:hover,
+html[data-theme="blue"] .grid-row:hover {
+  background-color: $cc-field;
+}
+
+// ---------- Small accents ----------
+
+html[data-theme="blue"] ::selection {
+  background: $cc-red-soft;
+  color: $cc-ink;
+}
+
+html[data-theme="blue"] .modal-content {
+  border-radius: 18px;
+}
+
+// Link cards: Frappe draws these without a box and with no bottom padding. As cards they
+// need room under the last link.
+html[data-theme="blue"] .widget.links-widget-box {
+  height: auto;
+  min-height: 100%;
+  padding: 16px 16px 14px;
+}
+
+// Inside white surfaces, anything Frappe paints with the page colour should be white too.
+html[data-theme="blue"] .modal-content,
+html[data-theme="blue"] .frappe-list,
+html[data-theme="blue"] .form-page,
+html[data-theme="blue"] .widget,
+html[data-theme="blue"] .report-wrapper {
+  --bg-color: #{$cc-card};
+}
+
+// Forms shown inside a dialog (Settings, quick entry) are not cards: no border around the fields.
+html[data-theme="blue"] .modal .form-page {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+html[data-theme="blue"] .avatar-frame.standard-image {
+  background-color: $cc-navy;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .progress-bar {
+  background-color: $cc-navy;
+}
+
+// Selection accent in the print designer and on Kanban boards
+html[data-theme="blue"] .builder-root {
+  --pfb-accent: #{$cc-red};
+}
+
+html[data-theme="blue"] .kn-board {
+  --kn-accent: #{$cc-red};
+}
+
+// ---------- Number cards ----------
+// A red icon tile on the left, the label over the value on the right. Number cards carry no
+// icon of their own, so four chart-style icons rotate across the row.
+
+$cc-icon-bars: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21v-6M12 21V3M19 21V9'/%3E%3C/svg%3E";
+$cc-icon-trend: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7h6v6'/%3E%3Cpath d='m22 7-8.5 8.5-5-5L2 17'/%3E%3C/svg%3E";
+$cc-icon-layers: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/%3E%3Cpath d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/%3E%3Cpath d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/%3E%3C/svg%3E";
+$cc-icon-pie: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z'/%3E%3Cpath d='M21.21 15.89A10 10 0 1 1 8 2.83'/%3E%3C/svg%3E";
+
+html[data-theme="blue"] .widget.number-widget-box {
+  position: relative;
+  justify-content: center;
+  min-height: 84px;
+  padding: 14px 14px;
+  padding-inline-start: 66px;
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(2, 44, 97, 0.04);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-theme="blue"] .widget.number-widget-box:hover {
+  border-color: rgba(242, 101, 10, 0.45);
+  box-shadow: 0 6px 18px rgba(2, 44, 97, 0.08);
+}
+
+html[data-theme="blue"] .widget.number-widget-box::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  border-radius: 11px;
+  background: url($cc-icon-bars) center / 20px 20px no-repeat,
+    linear-gradient(135deg, #f7813a 0%, $cc-red-dark 100%);
+  box-shadow: 0 4px 10px rgba(242, 101, 10, 0.28);
+}
+
+html[data-theme="blue"] .widget.number-widget-box:nth-child(4n + 2)::before {
+  background-image: url($cc-icon-trend), linear-gradient(135deg, #f7813a 0%, $cc-red-dark 100%);
+}
+
+html[data-theme="blue"] .widget.number-widget-box:nth-child(4n + 3)::before {
+  background-image: url($cc-icon-layers), linear-gradient(135deg, #f7813a 0%, $cc-red-dark 100%);
+}
+
+html[data-theme="blue"] .widget.number-widget-box:nth-child(4n + 4)::before {
+  background-image: url($cc-icon-pie), linear-gradient(135deg, #f7813a 0%, $cc-red-dark 100%);
+}
+
+html[data-theme="blue"] .widget.number-widget-box .widget-head .widget-title {
+  color: $cc-muted;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+html[data-theme="blue"] .widget.number-widget-box .widget-body .number {
+  color: $cc-ink;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+// ---------- Tree views (Chart of Accounts, Item Group, Cost Center, Warehouse…) ----------
+// A white card. The root is a serif title with a rule under it, groups are semi-bold navy,
+// leaves are regular weight, account numbers are quiet pills and balances line up in a
+// tabular column. Hover highlights the whole row, balance included, with a red marker.
+
+$cc-tree-row: 38px;
+
+html[data-theme="blue"] .tree.tree-rows {
+  padding: 14px 16px 16px;
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(2, 44, 97, 0.04);
+}
+
+// Rows
+html[data-theme="blue"] .tree.tree-rows .tree-link {
+  min-height: $cc-tree-row;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-radius: 10px;
+  color: $cc-text;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+html[data-theme="blue"] .tree.tree-rows li.tree-node > .balance-area {
+  min-height: $cc-tree-row;
+  padding-inline: 12px;
+  border-radius: 0 10px 10px 0;
+  color: $cc-ink;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 120ms ease;
+}
+
+html[data-theme="blue"] .tree.tree-rows li.tree-node:has(> .balance-area) > .tree-link {
+  border-radius: 10px 0 0 10px;
+}
+
+// Groups (rows with an expand arrow) carry more weight than the accounts inside them.
+html[data-theme="blue"] .tree.tree-rows .tree-link:has(> span.node-parent) {
+  color: $cc-ink;
+  font-weight: 600;
+}
+
+html[data-theme="blue"] .tree.tree-rows .tree-link > span.node-parent {
+  color: $cc-muted;
+  transition: color 120ms ease;
+}
+
+// Hover / open: one continuous highlight across label and balance, with a red marker.
+html[data-theme="blue"] .tree.tree-rows .tree-link:hover,
+html[data-theme="blue"] .tree.tree-rows .tree-link[data-state="open"] {
+  background-color: $cc-field;
+  box-shadow: inset 3px 0 0 $cc-red;
+}
+
+html[data-theme="blue"] .tree.tree-rows .tree-link:hover + .balance-area,
+html[data-theme="blue"] .tree.tree-rows .tree-link[data-state="open"] + .balance-area {
+  background-color: $cc-field;
+}
+
+html[data-theme="blue"] .tree.tree-rows .tree-link:hover > span.node-parent,
+html[data-theme="blue"] .tree.tree-rows .tree-link[data-state="open"] > span.node-parent {
+  color: $cc-red;
+}
+
+// Root (the company): a bold title with a rule under it.
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > .tree-link,
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > .balance-area {
+  min-height: 46px;
+}
+
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > .tree-link .tree-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: $cc-ink;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > ul.tree-children {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid $cc-border;
+}
+
+// Top-level groups: a little larger, and their balances semi-bold.
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > ul.tree-children > li.tree-node > .tree-link {
+  font-size: 15px;
+}
+
+html[data-theme="blue"] .tree.tree-rows > li.tree-node > ul.tree-children > li.tree-node > .balance-area {
+  font-weight: 600;
+}
+
+// Connector lines: lighter, with a rounded elbow, re-centred on the taller rows.
+html[data-theme="blue"] .tree.tree-rows ul.tree-children > li.tree-node::before {
+  height: calc(#{$cc-tree-row} / 2);
+  border-color: #dcdfe5;
+  border-bottom-left-radius: 8px;
+}
+
+html[data-theme="blue"] .tree.tree-rows ul.tree-children > li.tree-node:not(:last-child)::after {
+  top: calc(#{$cc-tree-row} / 2 - 8px);
+  border-color: #dcdfe5;
+}
+
+// Account numbers and other flags beside the name: quiet pills with tabular digits.
+html[data-theme="blue"] .tree.tree-rows .tree-link .es-badge:not([data-theme]),
+html[data-theme="blue"] .tree.tree-rows .tree-link .es-badge[data-theme="gray"] {
+  background-color: #eef0f5;
+  color: #4a5163;
+  border-radius: 999px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+
+// ---------- The concrete page, and what sits directly on it ----------
+
+html[data-theme="blue"] .main-section {
+  background: $cc-page $cc-concrete repeat;
+  background-size: 512px 512px;
+  // Frappe paints its page containers with --bg-color. Inside the main section that would cover
+  // the concrete, so it is see-through here; the white cards are painted explicitly above.
+  --bg-color: transparent;
+}
+
+// The page head sits on the concrete too: no white strip, titles and breadcrumbs in white.
+html[data-theme="blue"] .page-head {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+html[data-theme="blue"] .page-head .navbar-breadcrumbs li:last-child,
+html[data-theme="blue"] .page-head .navbar-breadcrumbs li:last-child *,
+html[data-theme="blue"] .page-head .title-text,
+html[data-theme="blue"] .page-head .page-title .title-text {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="blue"] .page-head .navbar-breadcrumbs a,
+html[data-theme="blue"] .page-head .navbar-breadcrumbs li,
+html[data-theme="blue"] .page-head .navbar-breadcrumbs .icon {
+  color: rgba(255, 255, 255, 0.85);
+  stroke: rgba(255, 255, 255, 0.85);
+}
+
+// Labels in the list and form sidebars sit on the concrete as well.
+html[data-theme="blue"] .layout-side-section .sidebar-label,
+html[data-theme="blue"] .layout-side-section .list-group-by-fields .sidebar-label,
+html[data-theme="blue"] .layout-side-section .text-muted,
+html[data-theme="blue"] .layout-side-section .form-sidebar-stats,
+html[data-theme="blue"] .layout-side-section .form-sidebar-stats a {
+  color: #ffffff !important;
+}
+
+// Sidebar controls stay as white boxes, as in the design.
+html[data-theme="blue"] .layout-side-section .group-by-dropdown .dropdown-toggle,
+html[data-theme="blue"] .layout-side-section .form-sidebar .sidebar-item,
+html[data-theme="blue"] .layout-side-section .btn-default {
+  background-color: $cc-card;
+  border-radius: 8px;
+}
+
+// ---------- Form tabs: a royal-navy band ----------
+
+html[data-theme="blue"] .form-tabs-list {
+  background-color: $cc-navy;
+  border-start-start-radius: 10px;
+  border-start-end-radius: 10px;
+}
+
+html[data-theme="blue"] .form-tabs-list .form-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="blue"] .form-tabs-list .form-tabs .nav-link:hover,
+html[data-theme="blue"] .form-tabs-list .form-tabs .nav-link.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+// ---------- Links and the second button ----------
+
+html[data-theme="blue"] .widget.links-widget-box .link-item,
+html[data-theme="blue"] .widget.links-widget-box .link-item a,
+html[data-theme="blue"] .shortcut-widget-box .widget-title,
+html[data-theme="blue"] .list-row .level-left a,
+html[data-theme="blue"] .frappe-list .list-subject a {
+  color: $cc-ink;
+}
+
+// Navy for the secondary dark buttons (Create, View menus that Frappe draws as solid grey).
+html[data-theme="blue"] .btn-secondary {
+  background-color: $cc-navy;
+  border-color: $cc-navy;
+  color: #ffffff;
+}
