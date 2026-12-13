@@ -320,7 +320,7 @@ Built from a design draft: a royal-navy sidebar, the page as a concrete texture,
 | Sidebar | `#013478` at the top fading to `#022C61` |
 | Page you are on (sidebar) | Row `#1F3558`, amber bar and label `#F5A524` |
 | Hover on the sidebar | `#0E4492` |
-| Page | Concrete texture (`public/images/concrete.jpg`, a seamless 512px tile) over `#A3A3A3` |
+| Page | Concrete texture (`public/images/concrete.jpg`, a seamless 512px tile) under a 29% dark veil, over `#737373` |
 | Page titles and breadcrumbs | White, on the concrete |
 | Cards | `#FFFFFF`, border `#E3E6EE` |
 | Headings and links | Royal navy `#13296A` |
