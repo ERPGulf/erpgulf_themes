@@ -803,3 +803,9 @@ html[data-theme="blue"] .layout-side-section .form-sidebar .text-muted,
 html[data-theme="blue"] .layout-side-section .form-sidebar a {
   color: $cc-text;
 }
+
+// Report and list filter strip: rounded like the cards around it.
+html[data-theme="blue"] .page-form {
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
