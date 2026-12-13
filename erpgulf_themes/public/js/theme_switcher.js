@@ -8,6 +8,7 @@ const THEMES = [
   { name: "erpgulf", value: "ERPGulf", label: "ERPGulf", info: "ERPGulf theme" },
   { name: "claudionday", value: "ClaudionDay", label: "Claudion Day", info: "Claudion light theme" },
   { name: "claudionnight", value: "ClaudionNight", label: "Claudion Night", info: "Claudion dark theme", base: "dark" },
+  { name: "blue", value: "Blue", label: "Blue", info: "Royal navy, concrete and orange" },
 ];
 
 const base_theme = (mode) => {
@@ -28,7 +29,7 @@ frappe.ui.set_theme = (theme) => {
 frappe.ui.set_theme();
 
 frappe.ui.ThemeSwitcher = class ERPGulfThemeSwitcher extends frappe.ui.ThemeSwitcher {
-  // Our three themes first, then Frappe's own Automatic, Light and Dark.
+  // Our four themes first, then Frappe's own Automatic, Light and Dark.
   fetch_themes() {
     const ours = THEMES.map((theme) => ({
       ...theme,

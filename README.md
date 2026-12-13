@@ -7,6 +7,7 @@ Desk themes for Frappe / ERPNext **v16.50 and above** (the release with the dock
 | **ERPGulf** (default) | Navy shell and sidebar, light-grey page, white cards, red accent |
 | **Claudion Day** | Light theme, dark-green navigation, teal accent |
 | **Claudion Night** | Dark theme, built on Frappe's own dark mode |
+| **Blue** | Royal-navy sidebar, concrete-textured page, white cards, orange buttons, amber marker on the page you are on |
 
 **For designers:** [DESIGN.md](DESIGN.md) lists every colour (with hex codes), the fonts, and how each element is styled in each theme.
 
@@ -20,7 +21,7 @@ bench build --app erpgulf_themes
 
 ## What it does
 
-- Adds these three themes to the theme switcher (user menu → Toggle Theme, or `Ctrl+Shift+G`), ahead of Frappe's own Automatic, Light and Dark.
+- Adds these four themes to the theme switcher (user menu → Toggle Theme, or `Ctrl+Shift+G`), ahead of Frappe's own Automatic, Light and Dark.
 - Saves each user's choice on the server (`User.desk_theme`), so it follows them across browsers.
 - Sets **ERPGulf** as the default: on install every user gets it, and so does each new user. To change the default, edit `DEFAULT_THEME` in `erpgulf_themes/theme.py`.
 - On install and on every migrate, users with no theme set get the default. A user's own choice, including Frappe's Light, Dark and Automatic, is never overwritten.

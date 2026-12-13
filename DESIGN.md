@@ -9,6 +9,7 @@ All stylesheets are in `erpgulf_themes/public/scss/themes/`.
 | [ERPGulf](#erpgulf) | Light | `_erpgulf.scss` |
 | [Claudion Day](#claudion-day) | Light | `_day.scss` |
 | [Claudion Night](#claudion-night) | Dark | `_night.scss` |
+| [Blue](#blue) | Light | `_blue.scss` |
 
 ## Typography (all themes)
 
@@ -309,6 +310,25 @@ Near-black green surfaces, teal accent. Runs on top of Frappe's own dark theme, 
 
 Module and sidebar icons are Frappe's own outline icons, coloured by the theme.
 
+
+## Blue
+
+Built from a design draft: a royal-navy sidebar, the page as a concrete texture, white cards on it, navy text and an orange accent. Same structure as the ERPGulf theme, recoloured, plus the parts below.
+
+| Element | Colour |
+| --- | --- |
+| Sidebar | `#013478` at the top fading to `#022C61` |
+| Page you are on (sidebar) | Row `#1F3558`, amber bar and label `#F5A524` |
+| Hover on the sidebar | `#0E4492` |
+| Page | Concrete texture (`public/images/concrete.jpg`, a seamless 512px tile) over `#A3A3A3` |
+| Page titles and breadcrumbs | White, on the concrete |
+| Cards | `#FFFFFF`, border `#E3E6EE` |
+| Headings and links | Royal navy `#13296A` |
+| Body text | `#273350`; muted `#667089` |
+| Primary buttons | Orange `#F2650A`, hover `#D65605` |
+| Form tabs | Navy band `#022C61`, white tab labels |
+| Titles | Host Grotesk, bold (no serif face in this theme) |
+
 ## Chart colours
 
 Charts that do not set their own colours take the theme's palette, in this order. Neighbouring colours are deliberately different, so a two-series chart never shows two shades of one colour. The list is in `erpgulf_themes/public/js/chart_palette.js`.
@@ -318,6 +338,7 @@ Charts that do not set their own colours take the theme's palette, in this order
 | ERPGulf | `#D9372B` `#1B2030` `#D9A13B` `#4A8AD9` `#5AA77A` `#9AA3B5` `#8E6FD1` `#E58A7F` `#2F9C95` `#6B7385` |
 | Claudion Day | `#15B08F` `#073C44` `#7575FF` `#E0A23A` `#4E878F` `#E2675A` `#9EC8B9` `#5A8FD6` `#8E6FD1` `#525454` |
 | Claudion Night | `#44C0A5` `#7575FF` `#E0A23A` `#4E9FD6` `#E2675A` `#9EC8B9` `#B08CF0` `#4E878F` `#D6C15A` `#979999` |
+| Blue | `#F2650A` `#022C61` `#2E9E5A` `#F5A524` `#3F7FD6` `#9AA3B5` `#8E6FD1` `#E2675A` `#2F9C95` `#667089` |
 
 ## Shared by all three themes
 
