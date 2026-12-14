@@ -616,6 +616,7 @@ html[data-theme="blue"] .main-section {
   // The dark veil takes the light concrete tile down to the grey of the draft.
   background: linear-gradient(rgba(0, 0, 0, 0.29), rgba(0, 0, 0, 0.29)), $cc-concrete repeat, $cc-page;
   background-size: auto, 512px 512px, auto;
+  background-attachment: fixed;
   // Frappe paints its page containers with --bg-color. Inside the main section that would cover
   // the concrete, so it is see-through here; the white cards are painted explicitly above.
   --bg-color: transparent;
@@ -623,7 +624,9 @@ html[data-theme="blue"] .main-section {
 
 // The page head sits on the concrete too: no white strip, titles and breadcrumbs in white.
 html[data-theme="blue"] .page-head {
-  background-color: transparent;
+  background: linear-gradient(rgba(0, 0, 0, 0.29), rgba(0, 0, 0, 0.29)), $cc-concrete repeat, $cc-page;
+  background-size: auto, 512px 512px, auto;
+  background-attachment: fixed;
   border-bottom: 0;
 }
 
@@ -808,4 +811,29 @@ html[data-theme="blue"] .layout-side-section .form-sidebar a {
 html[data-theme="blue"] .page-form {
   border-radius: 16px;
   margin-bottom: 12px;
+}
+
+// ---------- List rows: blue header, grey rows, blue on hover or when ticked ----------
+// The status pills keep their own colours.
+
+// Column header row (Customer Name, Status, Posting Date…)
+html[data-theme="blue"] .frappe-list .list-row-head,
+html[data-theme="blue"] .frappe-list .list-row-head *:not(.indicator-pill) {
+  color: $cc-link !important;
+  font-weight: 600;
+}
+
+// Rows: everything in grey, including the record names and dates Frappe draws as links.
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head) *:not(.indicator-pill) {
+  color: $cc-muted !important;
+  transition: color 120ms ease;
+}
+
+// Hovered row, or a row whose checkbox is ticked: back to blue.
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):hover,
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):hover *:not(.indicator-pill),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):has(.list-row-checkbox:checked),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):has(.list-row-checkbox:checked) *:not(.indicator-pill) {
+  color: $cc-link !important;
 }
