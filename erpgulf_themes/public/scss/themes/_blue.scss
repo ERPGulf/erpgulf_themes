@@ -31,7 +31,7 @@ $cc-text: #1f2328; // body text, labels and values: near black, as in the draft
 $cc-muted: #5f6472;
 $cc-shell-text: #c9d4ea; // idle text and icons on the shell
 $cc-shell-hover: #0e4492; // hovered or focused item on the shell
-$cc-concrete: url("/assets/erpgulf_themes/images/concrete.jpg");
+$cc-concrete: url("/assets/erpgulf_themes/images/brand-bg.jpeg");
 
 [data-theme="blue"] {
   // Cool grey ramp. Frappe's surface, text and border tokens all read from it.
@@ -612,21 +612,21 @@ html[data-theme="blue"] .tree.tree-rows .tree-link .es-badge[data-theme="gray"] 
 
 // ---------- The concrete page, and what sits directly on it ----------
 
-html[data-theme="blue"] .main-section {
-  // The dark veil takes the light concrete tile down to the grey of the draft.
-  background: linear-gradient(rgba(0, 0, 0, 0.29), rgba(0, 0, 0, 0.29)), $cc-concrete repeat, $cc-page;
-  background-size: auto, 512px 512px, auto;
+html[data-theme="blue"] .main-section,
+html[data-theme="blue"] .page-head {
+  background-color: $cc-page;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)), $cc-concrete;
+  background-size: auto, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
-  // Frappe paints its page containers with --bg-color. Inside the main section that would cover
-  // the concrete, so it is see-through here; the white cards are painted explicitly above.
+}
+
+html[data-theme="blue"] .main-section {
   --bg-color: transparent;
 }
 
-// The page head sits on the concrete too: no white strip, titles and breadcrumbs in white.
 html[data-theme="blue"] .page-head {
-  background: linear-gradient(rgba(0, 0, 0, 0.29), rgba(0, 0, 0, 0.29)), $cc-concrete repeat, $cc-page;
-  background-size: auto, 512px 512px, auto;
-  background-attachment: fixed;
   border-bottom: 0;
 }
 
@@ -819,21 +819,180 @@ html[data-theme="blue"] .page-form {
 // Column header row (Customer Name, Status, Posting Date…)
 html[data-theme="blue"] .frappe-list .list-row-head,
 html[data-theme="blue"] .frappe-list .list-row-head *:not(.indicator-pill) {
-  color: $cc-link !important;
+  color: #ffffff !important;
   font-weight: 600;
 }
 
 // Rows: everything in grey, including the record names and dates Frappe draws as links.
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head),
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head) *:not(.indicator-pill) {
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *) *:not(.indicator-pill) {
   color: $cc-muted !important;
   transition: color 120ms ease;
 }
 
 // Hovered row, or a row whose checkbox is ticked: back to blue.
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):hover,
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):hover *:not(.indicator-pill),
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):has(.list-row-checkbox:checked),
-html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head):has(.list-row-checkbox:checked) *:not(.indicator-pill) {
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *):hover,
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *):hover *:not(.indicator-pill),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *):has(.list-row-checkbox:checked),
+html[data-theme="blue"] .frappe-list .list-row:not(.list-row-head, .list-row-head *):has(.list-row-checkbox:checked) *:not(.indicator-pill) {
   color: $cc-link !important;
+}
+
+// ---------- Sidebar collapse arrow: always visible ----------
+html[data-theme="blue"] .sidebar-collapse-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+// ---------- Page-head action buttons: orange like the primary ----------
+// Custom buttons and button groups (Create, Open Contract…) are "subtle" es-buttons in v16.
+// Buttons that carry their own colour (data-theme="red"…) are left alone.
+html[data-theme="blue"] .page-head .custom-actions .es-button:not([data-theme]),
+html[data-theme="blue"] .page-head .page-icon-group .es-button:not([data-theme]) {
+  background-color: $cc-red;
+  border-color: $cc-red;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .page-head .custom-actions .es-button:not([data-theme]):hover,
+html[data-theme="blue"] .page-head .page-icon-group .es-button:not([data-theme]):hover {
+  background-color: $cc-red-dark;
+  border-color: $cc-red-dark;
+  color: #ffffff;
+}
+
+html[data-theme="blue"] .page-head .custom-actions .es-button:not([data-theme]) .es-icon,
+html[data-theme="blue"] .page-head .custom-actions .es-button:not([data-theme]) .icon,
+html[data-theme="blue"] .page-head .page-icon-group .es-button:not([data-theme]) .es-icon,
+html[data-theme="blue"] .page-head .page-icon-group .es-button:not([data-theme]) .icon {
+  stroke: #ffffff;
+  color: #ffffff;
+}
+
+// Navigation buttons are not actions: keep them as plain white buttons.
+//  - "View" group on forms (related reports and ledgers)
+//  - the List View / Report / Kanban switcher on list pages
+html[data-theme="blue"] .page-head .inner-group-button[data-label="View"] .es-button:not([data-theme]),
+html[data-theme="blue"] .page-head .view-switcher .es-button:not([data-theme]) {
+  background-color: $cc-card;
+  border-color: $cc-border;
+  color: $cc-ink;
+}
+
+html[data-theme="blue"] .page-head .inner-group-button[data-label="View"] .es-button:not([data-theme]):hover,
+html[data-theme="blue"] .page-head .view-switcher .es-button:not([data-theme]):hover {
+  background-color: $cc-field;
+  border-color: $cc-border;
+  color: $cc-ink;
+}
+
+html[data-theme="blue"] .page-head .inner-group-button[data-label="View"] .es-button:not([data-theme]) .es-icon,
+html[data-theme="blue"] .page-head .inner-group-button[data-label="View"] .es-button:not([data-theme]) .icon,
+html[data-theme="blue"] .page-head .view-switcher .es-button:not([data-theme]) .es-icon,
+html[data-theme="blue"] .page-head .view-switcher .es-button:not([data-theme]) .icon {
+  stroke: $cc-ink;
+  color: $cc-ink;
+}
+
+// ---------- Print view: settings panel on a white card ----------
+// The print sidebar sat bare on the concrete, so its grey labels were unreadable.
+html[data-theme="blue"] .print-preview-sidebar {
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+// Section headings (Format, Page, Style): small and muted
+html[data-theme="blue"] .print-preview-sidebar .print-sidebar-heading {
+  color: $cc-muted;
+  font-weight: 600;
+}
+
+// Field labels and checkbox labels: dark, readable text
+html[data-theme="blue"] .print-preview-sidebar .control-label,
+html[data-theme="blue"] .print-preview-sidebar label,
+html[data-theme="blue"] .print-preview-sidebar .label-area {
+  color: $cc-text !important;
+}
+
+// Inputs a soft grey so they stand out on the white card
+html[data-theme="blue"] .print-preview-sidebar .form-control {
+  background-color: $cc-field;
+}
+
+// ---------- Print view: Download PDF button in orange ----------
+html[data-theme="blue"] .page-head .btn-download-pdf {
+  background-color: $cc-red;
+  border-color: $cc-red;
+  color: #ffffff !important; // Frappe marks it .text-muted, which uses !important
+}
+
+html[data-theme="blue"] .page-head .btn-download-pdf:hover {
+  background-color: $cc-red-dark;
+  border-color: $cc-red-dark;
+}
+
+html[data-theme="blue"] .page-head .btn-download-pdf .icon,
+html[data-theme="blue"] .page-head .btn-download-pdf .es-icon,
+html[data-theme="blue"] .page-head .btn-download-pdf svg {
+  stroke: #ffffff;
+  color: #ffffff;
+}
+
+// ---------- List view header: navy band with white text ----------
+// Same navy as the sidebar. !important because earlier rules paint the head grey/white,
+// and the hover rule on .list-row would otherwise reach it too.
+html[data-theme="blue"] .frappe-list .list-row-head,
+html[data-theme="blue"] .frappe-list .list-row-head .level-left,
+html[data-theme="blue"] .frappe-list .list-row-head .level-right {
+  background-color: $cc-navy !important;
+}
+
+// Header band: one clean shape. Same rounding at both ends, and the taller sticky
+// right part trimmed to the row. `overflow: clip` (not hidden) keeps it sticky.
+html[data-theme="blue"] .frappe-list .list-row-head.list-row-head {
+  border-radius: 10px;
+  overflow: clip;
+}
+
+// The right part fills the row's height and centres its content, so its edge lines up.
+html[data-theme="blue"] .frappe-list .list-row-head.list-row-head .level-right {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+// Column dividers: a faint light line so they don't show as bright seams on the navy.
+html[data-theme="blue"] .frappe-list .list-row-head.list-row-head .list-row-col {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+// Every label in the header (Customer Name, Status, … "20 of 711") in white
+html[data-theme="blue"] .frappe-list .list-row-head,
+html[data-theme="blue"] .frappe-list .list-row-head * {
+  color: #ffffff !important;
+}
+
+// Icons in the header (heart, sort arrows)
+html[data-theme="blue"] .frappe-list .list-row-head .icon,
+html[data-theme="blue"] .frappe-list .list-row-head svg {
+  stroke: #ffffff !important;
+}
+
+// Select-all checkbox: a light outline so it shows on the navy
+html[data-theme="blue"] .frappe-list .list-row-head input[type="checkbox"]:not(:checked) {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+// ---------- Pages with no card of their own: put the content on a white card ----------
+// Role Permissions Manager writes its help text and tables straight onto the page,
+// which sits on the background picture, so it gets a card here.
+html[data-theme="blue"] [data-page-route="permission-manager"] .layout-main-section {
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-top: 12px;
 }
