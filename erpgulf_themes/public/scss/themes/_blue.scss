@@ -997,11 +997,89 @@ html[data-theme="blue"] [data-page-route="permission-manager"] .layout-main-sect
   margin-top: 12px;
 }
 
-// Workspace section headings (Your Shortcuts, Reports & Masters…) sit on the concrete:
-// white with a soft shadow, like the page title. Header blocks have data-id="hdr…".
-html[data-theme="blue"] .layout-main-section .ce-block[data-id^="hdr"],
-html[data-theme="blue"] .layout-main-section .ce-block[data-id^="hdr"] * {
+// ---------- Workspace section headings: a navy label with an icon ----------
+// Icon, a thin divider, then the title. heading_icons.js tags each heading with
+// data-eg-icon (grid, chart or layers) from its text; untagged headings get the grid.
+
+$eg-hd-grid: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E";
+$eg-hd-chart: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Crect x='3' y='13' width='4.5' height='8' rx='1.2'/%3E%3Crect x='9.75' y='8' width='4.5' height='13' rx='1.2'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.2'/%3E%3C/svg%3E";
+$eg-hd-layers: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.910a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/%3E%3Cpath d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/%3E%3Cpath d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/%3E%3C/svg%3E";
+
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  padding: 9px 22px 9px 16px;
+  background: linear-gradient(180deg, #0b3d80 0%, #{$cc-navy} 100%) !important;
+  border: 1px solid rgba(120, 165, 230, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header,
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header * {
   color: #ffffff !important;
+  opacity: 1 !important;
   font-weight: 700;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+  margin: 0;
+}
+
+// The icon and the divider after it.
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header::before {
+  content: "";
+  flex: none;
+  box-sizing: content-box;
+  width: 20px;
+  height: 24px;
+  padding-inline-end: 14px;
+  border-inline-end: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: url($eg-hd-grid) center / 20px 20px no-repeat;
+  background-origin: content-box;
+}
+
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header[data-eg-icon="chart"]::before {
+  background-image: url($eg-hd-chart);
+}
+
+html[data-theme="blue"] [data-page-route="Workspaces"] .ce-header[data-eg-icon="layers"]::before {
+  background-image: url($eg-hd-layers);
+}
+
+// Apps page: the notification bell sits on the concrete, so a solid white bell with a soft shadow.
+$eg-bell-solid: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3C/svg%3E";
+
+// The bell itself: painted white through a filled bell shape.
+html[data-theme="blue"] svg:has(use[href*="bell"]) {
+  background-color: #ffffff;
+  -webkit-mask: url($eg-bell-solid) center / contain no-repeat;
+  mask: url($eg-bell-solid) center / contain no-repeat;
+  --icon-stroke: #ffffff;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+// The shadow goes on the element around it, since a mask would cut a shadow off.
+html[data-theme="blue"] *:has(> svg use[href*="bell"]) {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  opacity: 1 !important;
+}
+
+// "Not found" and other message pages: the illustration, message and Home button sit on a
+// white card, so they read on the concrete.
+html[data-theme="blue"] .message-page .message-page-content {
+  width: fit-content;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 28px 40px 32px;
+  background-color: $cc-card;
+  border: 1px solid $cc-border;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(2, 44, 97, 0.12);
+}
+
+html[data-theme="blue"] .message-page .message-page-content .lead {
+  color: $cc-text;
+  opacity: 1;
 }
