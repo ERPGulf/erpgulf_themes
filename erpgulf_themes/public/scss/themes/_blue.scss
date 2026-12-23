@@ -1083,3 +1083,18 @@ html[data-theme="blue"] .message-page .message-page-content .lead {
   color: $cc-text;
   opacity: 1;
 }
+
+// Link-field suggestions and other dropdown lists: Frappe paints them with --bg-color, which is
+// see-through inside the main section, so give them a solid white background.
+html[data-theme="blue"] .awesomplete > ul,
+html[data-theme="blue"] .main-section .dropdown-menu {
+  --bg-color: #{$cc-card};
+  background-color: $cc-card !important;
+  border: 1px solid $cc-border;
+  box-shadow: 0 8px 24px rgba(2, 44, 97, 0.14);
+}
+
+html[data-theme="blue"] .awesomplete > ul > li:hover,
+html[data-theme="blue"] .awesomplete > ul > li[aria-selected="true"] {
+  background-color: $cc-field;
+}
